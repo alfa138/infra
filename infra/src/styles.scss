@@ -1,0 +1,78 @@
+@import "@angular/material/prebuilt-themes/indigo-pink.css";
+
+:root {
+  --primary-orange: #ea580c;
+  --bg-light: #fdfcf9;
+  --bg-column: #f3f0ea;
+  --text-dark: #1a1a1a;
+  --text-muted: #6b7280;
+  --border-color: #e5e7eb;
+  
+  --priority-high: #f97316;
+  --priority-medium: #eab308;
+  --priority-low: #9ca3af;
+}
+
+html, body { 
+  height: 100%; 
+  margin: 0; 
+  font-family: 'Roboto', "Helvetica Neue", sans-serif;
+  background-color: var(--bg-light);
+  color: var(--text-dark);
+}
+
+.mat-typography {
+  font-family: 'Roboto', "Helvetica Neue", sans-serif;
+}
+
+/* Custom button style to match design */
+.btn-orange {
+  background-color: var(--primary-orange) !important;
+  color: white !important;
+  border-radius: 8px !important;
+  padding: 8px 24px !important;
+  font-weight: 500 !important;
+}
+
+/* Custom Material Overrides */
+.mat-mdc-form-field {
+  --mdc-outlined-text-field-container-shape: 12px;
+  --mdc-outlined-text-field-focus-outline-width: 2px;
+}
+
+.mat-mdc-text-field-wrapper {
+  background-color: rgba(0, 0, 0, 0.02) !important;
+  transition: all 0.2s ease-in-out;
+}
+
+.mat-mdc-text-field-wrapper:hover {
+  background-color: rgba(0, 0, 0, 0.04) !important;
+}
+
+.mat-mdc-form-field.mat-focused .mat-mdc-text-field-wrapper {
+  background-color: white !important;
+}
+
+.mat-mdc-form-field-focus-indicator {
+  border-radius: 12px !important;
+}
+
+.mdc-notched-outline__leading {
+  border-start-start-radius: 12px !important;
+  border-end-start-radius: 12px !important;
+}
+
+.mdc-notched-outline__trailing {
+  border-start-end-radius: 12px !important;
+  border-end-end-radius: 12px !important;
+}
+
+.mat-mdc-form-field-flex {
+  border-radius: 12px !important;
+}
+
+/* Custom Dialog Styling */
+.custom-dialog .mat-mdc-dialog-container .mdc-dialog__surface {
+  border-radius: 24px !important;
+  padding: 16px !important;
+}

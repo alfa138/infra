@@ -1,0 +1,13 @@
+<div class="filter-container">
+  <span class="label">עדיפות</span>
+  <div class="filter-pills">
+    <button 
+      *ngFor="let option of options" 
+      (click)="onFilterChange(option.value)"
+      [class.active]="selected() === option.value"
+      class="filter-pill">
+      <span *ngIf="option.color" class="dot" [style.background-color]="option.color"></span>
+      {{ option.label }}
+    </button>
+  </div>
+</div>

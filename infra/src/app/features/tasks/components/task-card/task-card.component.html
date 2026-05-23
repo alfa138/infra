@@ -1,0 +1,38 @@
+<mat-card class="task-card" [style.border-right-color]="getPriorityColor(task().priority)">
+  <div class="card-content">
+    <div class="header-row">
+      <div class="priority-tag">
+        <span class="dot" [style.background-color]="getPriorityColor(task().priority)"></span>
+        <span class="tag-text">{{ getPriorityText(task().priority) }}</span>
+      </div>
+      <h3 class="task-title">{{ task().title }}</h3>
+    </div>
+    
+    <div class="footer-row">
+      <button mat-button class="status-btn" [matMenuTriggerFor]="statusMenu">
+        <mat-icon>expand_more</mat-icon>
+        <span>{{ getStatusText(task().status) }}</span>
+        <span class="status-dot" [style.background-color]="getStatusColor(task().status)"></span>
+      </button>
+
+      <button mat-icon-button class="delete-btn" (click)="delete.emit(task().id)" aria-label="Delete">
+        <mat-icon>delete_outline</mat-icon>
+      </button>
+    </div>
+  </div>
+
+  <mat-menu #statusMenu="matMenu">
+    <button mat-menu-item (click)="statusChange.emit('todo')">
+      <span class="status-dot small" style="background-color: var(--priority-low)"></span>
+      <span>לעשות</span>
+    </button>
+    <button mat-menu-item (click)="statusChange.emit('in-progress')">
+      <span class="status-dot small" style="background-color: var(--priority-medium)"></span>
+      <span>בתהליך</span>
+    </button>
+    <button mat-menu-item (click)="statusChange.emit('done')">
+      <span class="status-dot small" style="background-color: var(--priority-high)"></span>
+      <span>הושלם</span>
+    </button>
+  </mat-menu>
+</mat-card>

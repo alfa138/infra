@@ -1,0 +1,69 @@
+<div class="split-container">
+    <!-- Right Side: Marketing -->
+    <div class="marketing-side">
+      <div class="logo-wrapper">
+        <div class="logo">
+          <span class="dot"></span>
+          <span class="logo-text">stack</span>
+        </div>
+      </div>
+      
+      <div class="hero-section">
+        <h2 class="hero-text">
+          תכנן את העבודה. <br>
+          ואז <span class="highlight">בצע</span> אותה.
+        </h2>
+        <p class="hero-subtext">
+          לוח קטן וממוקד להעברת משימות מרעיון להשלמה. התחבר כדי להציץ.
+        </p>
+      </div>
+
+      <footer class="marketing-footer">
+        <div class="footer-links">
+          <span>Stack 2026 &copy;</span>
+          <span class="separator">.</span>
+          <span>פרטיות</span>
+          <span>תנאים</span>
+        </div>
+      </footer>
+    </div>
+
+    <!-- Left Side: Login Form -->
+    <div class="login-side">
+      <div class="form-container">
+        <header class="form-header">
+          <h1>ברוך שובך</h1>
+          <p>התחבר למרחב העבודה שלך.</p>
+        </header>
+
+        <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+          <mat-form-field appearance="outline" class="full-width" subscriptSizing="dynamic">
+            <mat-label>דוא״ל</mat-label>
+            <input matInput formControlName="email" type="email" placeholder="alice@example.com">
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="full-width" subscriptSizing="dynamic">
+            <mat-label>סיסמה</mat-label>
+            <input matInput formControlName="password" [type]="hidePassword ? 'password' : 'text'">
+            <button mat-icon-button matSuffix (click)="hidePassword = !hidePassword; $event.stopPropagation()" type="button" tabindex="-1">
+              <mat-icon>{{ hidePassword ? 'visibility_off' : 'visibility' }}</mat-icon>
+            </button>
+          </mat-form-field>
+
+          <div class="error-zone">
+            @if (error()) {
+              <div class="error-msg">
+                <mat-icon>error</mat-icon>
+                <span>{{ error() }}</span>
+              </div>
+            }
+          </div>
+
+          <button mat-flat-button class="btn-orange submit-btn" type="submit" [disabled]="loginForm.invalid || loading">
+            <span>התחברות</span>
+            <mat-icon>arrow_backward</mat-icon>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>

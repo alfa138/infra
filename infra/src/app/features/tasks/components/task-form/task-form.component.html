@@ -1,0 +1,63 @@
+<div class="dialog-container">
+  <div class="dialog-header">
+    <h2 mat-dialog-title>משימה חדשה</h2>
+    <button mat-icon-button class="close-btn" (click)="onCancel()">
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+
+  <mat-dialog-content>
+    <form [formGroup]="taskForm" class="task-form">
+      <mat-form-field appearance="outline" class="full-width" subscriptSizing="dynamic">
+        <mat-label>כותרת</mat-label>
+        <input matInput formControlName="title" placeholder="כתיבת README והערות ארכיטקטורה">
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width" subscriptSizing="dynamic">
+        <mat-label>תיאור (אופציונלי)</mat-label>
+        <textarea matInput formControlName="description" rows="4" placeholder="מבנה התיקיות, איך להריץ, ומה הייתי משפר עם עוד זמן."></textarea>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width" subscriptSizing="dynamic">
+        <mat-label>סטטוס</mat-label>
+        <mat-select formControlName="status">
+          <mat-option value="todo">
+            <span class="status-dot" style="background-color: var(--priority-low)"></span>
+            לעשות
+          </mat-option>
+          <mat-option value="in-progress">
+            <span class="status-dot" style="background-color: var(--priority-medium)"></span>
+            בתהליך
+          </mat-option>
+          <mat-option value="done">
+            <span class="status-dot" style="background-color: var(--priority-high)"></span>
+            הושלם
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <div class="form-field full-width">
+        <label>עדיפות</label>
+        <div class="priority-selector">
+          <button 
+            type="button"
+            *ngFor="let p of priorities"
+            (click)="taskForm.patchValue({ priority: p.value })"
+            [class.active]="taskForm.get('priority')?.value === p.value"
+            class="priority-chip">
+            <span class="dot" [style.background-color]="p.color"></span>
+            {{ p.label }}
+          </button>
+        </div>
+      </div>
+    </form>
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="start" class="dialog-footer">
+    <button mat-flat-button class="btn-orange" (click)="onSave()" [disabled]="taskForm.invalid">צור משימה</button>
+    <button mat-stroked-button class="btn-cancel" (click)="onCancel()">ביטול</button>
+    
+    <span class="spacer"></span>
+    <span class="method">POST /tasks</span>
+  </mat-dialog-actions>
+</div>

@@ -1,0 +1,111 @@
+.dialog-container {
+  padding: 10px;
+  direction: rtl;
+}
+.dialog-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+.dialog-header h2 {
+  margin: 0;
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+.close-btn {
+  color: var(--text-muted);
+}
+.task-form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.form-field label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--text-dark);
+}
+.form-field label span {
+  color: var(--text-muted);
+  font-weight: 400;
+  font-size: 0.85rem;
+}
+.full-width {
+  width: 100%;
+}
+.form-row {
+  display: flex;
+  gap: 24px;
+}
+.half-width {
+  flex: 1;
+}
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+  margin-left: 10px;
+}
+.priority-selector {
+  display: flex;
+  gap: 8px;
+  background-color: #f9fafb;
+  padding: 6px;
+  border-radius: 16px;
+  border: 1px solid var(--border-color);
+}
+.priority-chip {
+  flex: 1;
+  border: none;
+  background: none;
+  padding: 10px 16px;
+  border-radius: 12px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.2s;
+}
+.priority-chip.active {
+  background-color: var(--text-dark);
+  color: white;
+}
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+.dialog-footer {
+  padding: 32px 0 8px;
+  border-top: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.btn-orange {
+  height: 48px;
+  border-radius: 12px !important;
+  font-size: 1rem;
+  font-weight: 600;
+}
+.btn-cancel {
+  border-radius: 12px;
+  height: 48px;
+  padding: 0 24px;
+  font-weight: 500;
+}
+.method {
+  color: var(--text-muted);
+  font-family: 'Roboto Mono', monospace;
+  font-size: 0.85rem;
+  letter-spacing: 0.5px;
+}
+.spacer {
+  flex: 1;
+}

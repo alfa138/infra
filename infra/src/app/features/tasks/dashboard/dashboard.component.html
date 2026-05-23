@@ -1,0 +1,69 @@
+<div class="dashboard-wrapper">
+  <!-- Top Navigation -->
+  <nav class="top-nav">
+    <!-- Logo Section (Right in RTL) -->
+    <div class="logo-section">
+      <div class="logo">
+        <span class="dot"></span>
+        <span class="logo-text">stack</span>
+      </div>
+      <div class="page-info">
+        <h1>לוח</h1>
+        <p>{{ taskService.tasks().length }} משימות ב-3 עמודות</p>
+      </div>
+    </div>
+
+    <!-- User Section (Left in RTL) -->
+    <div class="user-section">
+      <button mat-flat-button class="btn-orange" (click)="openAddTaskDialog()">
+        <mat-icon>add</mat-icon>
+        <span>משימה חדשה</span>
+      </button>
+      <div class="user-avatar" *ngIf="authService.currentUser() as user">
+        {{ getUserInitials(user.name) }}
+      </div>
+      <button mat-icon-button (click)="onLogout()" class="logout-btn">
+        <mat-icon>logout</mat-icon>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Sub Header -->
+  <div class="sub-header">
+    <div class="search-box">
+      <input type="text" placeholder="חיפוש משימות..." (input)="onSearch($event)">
+      <mat-icon class="search-icon">search</mat-icon>
+    </div>
+
+    <app-priority-filter (filterChanged)="onFilterChange($event)"></app-priority-filter>
+  </div>
+
+  <!-- Board -->
+  <div class="board-viewport">
+    <div *ngIf="taskService.loading()" class="loading-state">
+      <mat-spinner diameter="40" color="accent"></mat-spinner>
+    </div>
+
+    <div class="kanban-grid" *ngIf="!taskService.loading()">
+      <div class="kanban-col" *ngFor="let col of columns">
+        <header class="col-header">
+          <div class="col-title-group">
+            <span class="col-dot" [style.background-color]="col.color"></span>
+            <span class="col-label">{{ col.label }}</span>
+            <span class="col-count">{{ getTasksByStatus(col.id).length }}</span>
+          </div>
+          <mat-icon class="add-col-icon">add</mat-icon>
+        </header>
+
+        <div class="task-scroller">
+          <app-task-card 
+            *ngFor="let task of getTasksByStatus(col.id)" 
+            [task]="task"
+            (statusChange)="onStatusChange(task.id, $event)"
+            (delete)="onDeleteTask(task.id)">
+          </app-task-card>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
